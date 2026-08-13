@@ -27,4 +27,4 @@
 #  IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #
 
-add_lunch_combo cm_Argon-eng
+add_lunch_combo cm_f220b-eng

@@ -15,8 +15,8 @@
 #
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base.mk)
-PRODUCT_DEVICE := Argon
-PRODUCT_NAME := cm_Argon
-PRODUCT_BRAND := Nokia
-PRODUCT_MODEL := TA-1059
-PRODUCT_MANUFACTURER := nokia
+PRODUCT_DEVICE := f220b
+PRODUCT_NAME := cm_f220b
+PRODUCT_BRAND := qcom
+PRODUCT_MODEL := F220B
+PRODUCT_MANUFACTURER := qcom

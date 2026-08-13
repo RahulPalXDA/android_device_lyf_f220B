@@ -1,5 +1,5 @@
-# android_device_nokia_Argon
-Device tree for Nokia 8110 4G (Specify for CWM-Philz Touch Recovery)
+# android_device_qcom_f220b
+Device tree for F220B (CWM PhilZ Touch Recovery)
 
 
 Based on Project Pris recovery repo : https://gitlab.com/project-pris/recovery

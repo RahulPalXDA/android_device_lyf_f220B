@@ -22,7 +22,7 @@ ro.tver.boot=B7N6R0R0TB00
 #
 ro.bootimage.build.date=Fri Oct 26 15:37:44 CST 2018
 ro.bootimage.build.date.utc=1540539464
-ro.bootimage.build.fingerprint=Nokia/Nokia_8110_4G/Nokia_8110_4G:6.0.1/MMB29M/13.00.17.01:user/dev-keys
+ro.bootimage.build.fingerprint=qcom/msm8909_512/msm8909_512:6.0.1/MMB29M/build112221542:user/dev-keys
 persist.sys.usb.config=adb
 
 # begin build properties
@@ -43,11 +43,11 @@ ro.build.type=user
 ro.build.user=heyongjun
 ro.build.host=bjfih025
 ro.build.tags=dev-keys
-ro.build.flavor=Nokia 8110 4G-user
-ro.product.model=Nokia 8110 4G
-ro.product.brand=Nokia
-ro.product.name=Nokia 8110 4G
-ro.product.device=Nokia 8110 4G
+ro.build.flavor=msm8909_512-user
+ro.product.model=F220B
+ro.product.brand=qcom
+ro.product.name=cm_f220b
+ro.product.device=f220b
 ro.product.board=msm8909
 # ro.product.cpu.abi and ro.product.cpu.abi2 are obsolete,
 # use ro.product.cpu.abilist instead.
@@ -65,10 +65,10 @@ persist.sys.usb.config=diag,adb
 #Set read only default composition for USB
 ro.sys.usb.default.config=diag,adb
 # ro.build.product is obsolete; use ro.product.device
-ro.build.product=Nokia 8110 4G
+ro.build.product=f220b
 # Do not try to parse description, fingerprint, or thumbprint
-ro.build.description=Nokia 8110 4G-user 6.0.1 MMB29M 13.00.17.01 dev-keys
-ro.build.fingerprint=Nokia/Nokia_8110_4G/Nokia_8110_4G:6.0.1/MMB29M/13.00.17.01:user/dev-keys
+ro.build.description=msm8909_512-user 6.0.1 MMB29M eng.build1.20181222.154153 dev-keys
+ro.build.fingerprint=qcom/msm8909_512/msm8909_512:6.0.1/MMB29M/build112221542:user/dev-keys
 ro.build.characteristics=default
 # end build properties
 # TVER

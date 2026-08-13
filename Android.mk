@@ -14,7 +14,7 @@
 # limitations under the License.
 #
 
-ifneq ($(filter nokia_8110_4g,$(TARGET_DEVICE)),)
+ifneq ($(filter f220b,$(TARGET_DEVICE)),)
 
 LOCAL_PATH := device/Nokia/Argon/
 
