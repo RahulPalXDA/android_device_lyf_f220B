@@ -16,7 +16,7 @@ TARGET_ARCH_VARIANT := armv7-a-neon
 TARGET_CPU_ABI := armeabi-v7a
 TARGET_CPU_ABI2 := armeabi
 TARGET_CPU_VARIANT := cortex-a7
-LOCAL_PATH := device/Nokia/Argon
+LOCAL_PATH := device/qcom/f220b
 TARGET_BOARD_PLATFORM := msm8909
 TARGET_BOOTLOADER_BOARD_NAME := f220b
 
@@ -35,7 +35,7 @@ BOARD_SUPPRESS_EMMC_WIPE := true
 TARGET_SCREEN_HEIGHT := 320
 TARGET_SCREEN_WIDTH := 240
 BOARD_USE_NTFS_3G := false
-TARGET_RECOVERY_FSTAB := device/Nokia/Argon/rootdir/etc/recovery.fstab
+TARGET_RECOVERY_FSTAB := device/qcom/f220b/rootdir/etc/recovery.fstab
 TARGET_PLATFORM_DEVICE_BASE := /devices/soc.0/
 BOARD_HAS_LOW_RESOLUTION := true
 TARGET_COMMON_NAME := f220b

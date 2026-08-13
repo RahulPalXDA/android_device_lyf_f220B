@@ -16,7 +16,7 @@
 
 ifneq ($(filter f220b,$(TARGET_DEVICE)),)
 
-LOCAL_PATH := device/Nokia/Argon/
+LOCAL_PATH := device/qcom/f220b/
 
 include $(call all-makefiles-under,$(LOCAL_PATH))
 

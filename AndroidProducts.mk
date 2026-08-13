@@ -13,6 +13,6 @@
 # limitations under the License.
 #
 
-LOCAL_PATH := device/Nokia/Argon/
+LOCAL_PATH := device/qcom/f220b/
 
 PRODUCT_MAKEFILES := $(LOCAL_PATH)/cm.mk

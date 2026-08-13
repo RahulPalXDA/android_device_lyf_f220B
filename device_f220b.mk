@@ -7,7 +7,7 @@ $(call inherit-product-if-exists, vendor/qcom/f220b/f220b-vendor.mk)
 
 DEVICE_PACKAGE_OVERLAYS += device/qcom/f220b/overlay
 
-LOCAL_PATH := device/Nokia/Argon
+LOCAL_PATH := device/qcom/f220b
 ifeq ($(TARGET_PREBUILT_KERNEL),)
 	LOCAL_KERNEL := $(LOCAL_PATH)/kernel
 else
