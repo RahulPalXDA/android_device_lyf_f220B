@@ -15,6 +15,16 @@
 #
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base.mk)
+
+PRODUCT_COPY_FILES += \
+    device/Nokia/Argon/rootdir/init.rc:root/init.rc \
+    device/Nokia/Argon/rootdir/ueventd.rc:root/ueventd.rc \
+    device/Nokia/Argon/rootdir/file_contexts:root/file_contexts \
+    device/Nokia/Argon/rootdir/property_contexts:root/property_contexts \
+    device/Nokia/Argon/rootdir/seapp_contexts:root/seapp_contexts \
+    device/Nokia/Argon/rootdir/sepolicy:root/sepolicy \
+    device/Nokia/Argon/rootdir/etc/recovery.fstab:root/etc/recovery.fstab
+
 PRODUCT_DEVICE := f220b
 PRODUCT_NAME := cm_f220b
 PRODUCT_BRAND := qcom
