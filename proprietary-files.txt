@@ -279,3 +279,15 @@ vendor/lib/libcneapiclient.so
 vendor/lib/libcneqmiutils.so
 vendor/lib/libmmcamera_imglib.so
 
+# Additional blobs verified by ELF linkage / dlopen / DTS audit
+lib/libloc_api_v02.so
+lib/libloc_ds_api.so
+lib/libqomx_core.so
+vendor/lib/libactuator_dw9714_pc0fe.so
+vendor/lib/libactuator_dw9714_pc0fe_camcorder.so
+vendor/lib/libactuator_dw9714_pc0fe_camera.so
+vendor/lib/libmmcamera_faceproc.so
+vendor/lib/libmmcamera_sunrise_pc0fe_eeprom.so
+vendor/lib/libmmcamera_tintless_algo.so
+vendor/lib/libmmcamera_tintless_bg_pca_algo.so
+vendor/lib/libmmcamera_wavelet_lib.so

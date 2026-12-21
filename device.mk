@@ -85,12 +85,15 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sap.conf:system/etc/sap.conf \
     $(LOCAL_PATH)/configs/xtwifi.conf:system/etc/xtwifi.conf
 
-# Sensors, thermal & QMI IPC security configs
+# Sensors, thermal, data & QMI IPC security configs
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/hals.conf:system/etc/sensors/hals.conf \
     $(LOCAL_PATH)/configs/calmodule.cfg:system/vendor/etc/calmodule.cfg \
     $(LOCAL_PATH)/configs/thermal-engine.conf:system/etc/thermal-engine.conf \
-    $(LOCAL_PATH)/configs/sec_config:system/etc/sec_config
+    $(LOCAL_PATH)/configs/sec_config:system/etc/sec_config \
+    $(LOCAL_PATH)/configs/dsi_config.xml:system/etc/data/dsi_config.xml \
+    $(LOCAL_PATH)/configs/netmgr_config.xml:system/etc/data/netmgr_config.xml \
+    $(LOCAL_PATH)/configs/qmi_config.xml:system/etc/data/qmi_config.xml
 
 # Keylayouts
 PRODUCT_COPY_FILES += \
@@ -165,6 +168,14 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     ebtables \
     ethertypes \
+    libgps.utils \
+    libloc_core \
+    libloc_eng \
+    libqdMetaData \
+    libqdutils \
+    libqservice \
+    librmnetctl \
+    libsysutils \
     libxml2 \
     libstlport \
     libnl \
