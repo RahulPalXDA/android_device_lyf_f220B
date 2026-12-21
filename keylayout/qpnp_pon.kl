@@ -27,4 +27,4 @@
 
 key 108   DPAD_DOWN
 key 114   VOLUME_DOWN
-key 116   DEL
+key 116   POWER     WAKE

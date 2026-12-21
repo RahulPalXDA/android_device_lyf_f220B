@@ -246,7 +246,7 @@ vendor/lib/libxml.so
 # Security / TrustZone / Gatekeeper / Keystore
 bin/qseecomd
 vendor/lib/hw/gatekeeper.msm8909.so
-vendor/lib/hw/keystore.msm8909.so
+#vendor/lib/hw/keystore.msm8909.so
 vendor/lib/lib-sec-disp.so
 vendor/lib/libQSEEComAPI.so
 vendor/lib/libSecureUILib.so

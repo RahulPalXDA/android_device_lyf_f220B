@@ -92,6 +92,9 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/qmi_config.xml:system/etc/data/qmi_config.xml
 
 # Keylayouts
+PRODUCT_PACKAGES += \
+    com.lyf.f220b.keyhandler
+
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayout/matrix_keypad.kl:system/usr/keylayout/matrix_keypad.kl \
     $(LOCAL_PATH)/keylayout/gpio-keys.kl:system/usr/keylayout/gpio-keys.kl \

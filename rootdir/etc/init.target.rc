@@ -94,8 +94,9 @@ service ppd /system/bin/mm-pp-daemon
 on property:init.svc.surfaceflinger=stopped
     stop ppd
 
-on property:init.svc.surfaceflinger=running
-    start ppd
+# ppd disabled on SPI panel
+#on property:init.svc.surfaceflinger=running
+#    start ppd
 
 service per_mgr /system/bin/pm-service
     class core

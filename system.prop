@@ -107,7 +107,8 @@ persist.gps.qc_nlp_in_use=1
 persist.loc.nlp_name=com.qualcomm.location
 ro.gps.agps_provider=1
 
-# USB & Bluetooth
+# USB & Bluetooth & Wi-Fi
+wifi.interface=wlan0
 persist.sys.usb.config=mtp,adb
 ro.bluetooth.ftm_enabled=true
 ro.bt.bdaddr_path=/data/misc/bluetooth/bdaddr

@@ -37,16 +37,16 @@ key 10      9
 key 11      0
 
 key 139     SOFT_LEFT
-key 158     SOFT_RIGHT
+key 158     BACK
 
 key 103     DPAD_UP
 key 108     DPAD_DOWN
 key 105     DPAD_LEFT
 key 106     DPAD_RIGHT
-key 352     ENTER
+key 352     DPAD_CENTER
 key 231     CALL
 
-key 116     DEL       WAKE
+key 116     POWER     WAKE
 
 key 522     STAR
 key 523     POUND

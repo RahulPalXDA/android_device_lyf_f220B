@@ -3,6 +3,11 @@
     <!-- F220B uses a physical 4x5 matrix keypad; disable software navigation bar -->
     <bool name="config_showNavigationBar">false</bool>
 
+    <!-- F220B T9 DeviceKeyHandler (Home/Notifications/QS/Recents/Menu/Vol/Torch/Camera) -->
+    <string name="config_deviceKeyHandlerLib" translatable="false">/system/framework/com.lyf.f220b.keyhandler.jar</string>
+    <string name="config_deviceKeyHandlerClass" translatable="false">com.lyf.f220b.keyhandler.KeyHandler</string>
+    <integer name="config_deviceHardwareKeys">23</integer>
+
     <!-- No ambient light sensor auto-brightness by default during bringup -->
     <bool name="config_automatic_brightness_available">false</bool>
 
