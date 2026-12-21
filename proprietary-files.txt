@@ -20,7 +20,6 @@ etc/firmware/a300_pm4.fw
 
 # Audio & ACDB (msm8909-skub-snd-card)
 bin/adsprpcd
-bin/audiod
 vendor/lib/libacdb-fts.so
 vendor/lib/libacdbloader.so
 vendor/lib/libacdbmapper.so
@@ -45,7 +44,6 @@ bin/btnvtool
 bin/fm_qsoc_patches
 bin/fmconfig
 bin/hci_qcomm_init
-bin/wcnss_service
 etc/firmware/wlan/prima/WCNSS_cfg.dat
 vendor/lib/libbtnv.so
 
