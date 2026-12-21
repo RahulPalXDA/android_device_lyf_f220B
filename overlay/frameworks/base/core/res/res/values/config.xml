@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- F220B uses a physical 4x5 matrix keypad; disable software navigation bar -->
+    <!-- F220B uses a physical 4x5 matrix keypad with D-pad; disable software navigation bar -->
+    <bool name="config_hasPermanentDpad">true</bool>
     <bool name="config_showNavigationBar">false</bool>
 
     <!-- F220B T9 DeviceKeyHandler (Home/Notifications/QS/Recents/Menu/Vol/Torch/Camera) -->

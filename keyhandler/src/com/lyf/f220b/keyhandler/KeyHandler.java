@@ -226,7 +226,7 @@ public class KeyHandler implements DeviceKeyHandler {
                 return true;
             }
 
-            if (longFired) {
+            if (longFired || event.isCanceled()) {
                 return true;
             }
 
