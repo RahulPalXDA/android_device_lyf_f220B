@@ -1,0 +1,2 @@
+# Device-specific SELinux file_contexts for LYF F220B (MSM8909)
+/sys/class/flashlight/torch/enable    u:object_r:sysfs_leds:s0

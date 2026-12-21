@@ -1,0 +1,2 @@
+add_lunch_combo cm_f220b-userdebug
+add_lunch_combo cm_f220b-eng
