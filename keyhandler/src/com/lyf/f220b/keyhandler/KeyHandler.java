@@ -60,7 +60,6 @@ public class KeyHandler implements DeviceKeyHandler {
     private static final long LONG_PRESS_MS     = 450L;
     private static final long DOUBLE_TAP_MS     = 250L;
     private static final long VOL_REPEAT_MS     = 180L;
-    private static final long UNLOCK_COMBO_MS   = 2000L;
     private static final long HAPTIC_MS         = 25L;
 
     private static final String TORCH_ENABLE_NODE = "/sys/class/flashlight/torch/enable";
@@ -84,14 +83,6 @@ public class KeyHandler implements DeviceKeyHandler {
 
     private boolean mSoftLeftWaitingSecondTap = false;
     private boolean mSoftLeftDoubleTapConsumed = false;
-    private boolean mCanPressStarToUnlock = false;
-    private boolean mStarUnlockConsumed = false;
-    private final Runnable mResetStarUnlockRunnable = new Runnable() {
-        @Override
-        public void run() {
-            mCanPressStarToUnlock = false;
-        }
-    };
     private final Runnable mSoftLeftSingleTapRunnable = new Runnable() {
         @Override
         public void run() {
@@ -170,9 +161,8 @@ public class KeyHandler implements DeviceKeyHandler {
         final boolean secure = isKeyguardSecure();
 
         // On a secure (PIN/pattern/password) lockscreen, let digits/OK/Back reach the bouncer
-        // while keeping Left Soft -> * and long-press * to wake the bouncer.
-        if (locked && secure && scanCode != SCANCODE_SOFT_LEFT
-                && scanCode != SCANCODE_STAR && scanCode != SCANCODE_0) {
+        // while keeping long-press * to unlock and long-press 0 for torch.
+        if (locked && secure && scanCode != SCANCODE_STAR && scanCode != SCANCODE_0) {
             return false;
         }
 
@@ -187,16 +177,6 @@ public class KeyHandler implements DeviceKeyHandler {
             }
             mLastDownTime.put(scanCode, downTime);
             mLongPressFired.put(scanCode, false);
-
-            // Bharat 1 / Nokia style lockscreen unlock: Left Soft (MENU) -> * (STAR)
-            if (locked && scanCode == SCANCODE_STAR && mCanPressStarToUnlock) {
-                mHandler.removeCallbacks(mResetStarUnlockRunnable);
-                mCanPressStarToUnlock = false;
-                mStarUnlockConsumed = true;
-                vibrate();
-                dismissKeyguard();
-                return true;
-            }
 
             // Handle Left Soft Key double-tap -> Quick Settings panel (when unlocked)
             if (!locked && scanCode == SCANCODE_SOFT_LEFT) {
@@ -220,25 +200,11 @@ public class KeyHandler implements DeviceKeyHandler {
             boolean longFired = Boolean.TRUE.equals(mLongPressFired.get(scanCode));
             mLongPressFired.put(scanCode, false);
 
-            // Drop trailing KEYCODE_STAR ACTION_UP after combo unlock (prevents stray '*')
-            if (scanCode == SCANCODE_STAR && mStarUnlockConsumed) {
-                mStarUnlockConsumed = false;
-                return true;
-            }
-
             if (longFired || event.isCanceled()) {
                 return true;
             }
 
             if (locked) {
-                if (scanCode == SCANCODE_SOFT_LEFT) {
-                    // Arm Left Soft -> * unlock combo (2s window)
-                    mCanPressStarToUnlock = true;
-                    mHandler.removeCallbacks(mResetStarUnlockRunnable);
-                    mHandler.postDelayed(mResetStarUnlockRunnable, UNLOCK_COMBO_MS);
-                    vibrate();
-                    return true;
-                }
                 if (scanCode == SCANCODE_OK && !secure) {
                     // Quick 1-key unlock on non-secure swipe lockscreen
                     vibrate();

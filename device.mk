@@ -93,7 +93,8 @@ PRODUCT_COPY_FILES += \
 
 # Keylayouts
 PRODUCT_PACKAGES += \
-    com.lyf.f220b.keyhandler
+    com.lyf.f220b.keyhandler \
+    TraditionalT9
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayout/matrix_keypad.kl:system/usr/keylayout/matrix_keypad.kl \

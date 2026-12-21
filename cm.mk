@@ -36,3 +36,17 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     PRODUCT_NAME=F220B \
     BUILD_FINGERPRINT="LYF/F220B/msm8909_512:6.0.1/MMB29M/mars03172240:user/dev-keys" \
     PRIVATE_BUILD_DESC="msm8909_512-user 6.0.1 MMB29M eng.mars.20220317.224011 dev-keys"
+
+# Exclude unneeded packages
+PRODUCT_PACKAGES := $(filter-out \
+    AudioFX \
+    BasicDreams \
+    CMWallpapers \
+    Email \
+    Exchange2 \
+    LiveWallpapersPicker \
+    LockClock \
+    PrintSpooler \
+    Screencast \
+    ThemeChooser, \
+    $(PRODUCT_PACKAGES))

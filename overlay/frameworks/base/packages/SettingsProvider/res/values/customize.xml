@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Default to Traditional T9 (v60.0) for hardware 12-key T9/ABC typing -->
+    <string name="def_input_method" translatable="false">io.github.sspanak.tt9/.ime.TraditionalT9</string>
+    <string name="def_enable_input_methods" translatable="false">io.github.sspanak.tt9/.ime.TraditionalT9</string>
+</resources>
