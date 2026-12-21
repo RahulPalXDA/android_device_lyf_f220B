@@ -97,7 +97,6 @@ persist.camera.longshot.stages=1
 
 # Power / Perf / Thermal / Time / Sensors / GPS
 ro.cutoff_voltage_mv=3200
-ro.core_ctl_present=1
 ro.core_ctl_min_cpu=2
 ro.core_ctl_max_cpu=4
 persist.timed.enable=true
