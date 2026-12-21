@@ -139,11 +139,14 @@ TARGET_HAVE_SIGNED_VENUS_FW := true
 BOARD_HARDWARE_CLASS += hardware/cyanogen/cmhw
 BOARD_USES_CYANOGEN_HARDWARE := true
 
-# Recovery (basic bringup fstab)
+# Recovery
 TARGET_RECOVERY_FSTAB := $(LOCAL_PATH)/rootdir/etc/fstab.qcom
 RECOVERY_VARIANT := cm
 TARGET_RECOVERY_PIXEL_FORMAT := "RGB_565"
+TARGET_RECOVERY_DENSITY := mdpi
+TARGET_RECOVERY_UI_LIB := librecovery_ui_f220b
 BOARD_HAS_LOW_RESOLUTION := true
+BOARD_RECOVERY_NEEDS_FBIOPAN_DISPLAY := true
 
 # SELinux
 include device/qcom/sepolicy/sepolicy.mk
