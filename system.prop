@@ -35,6 +35,7 @@ debug.hwc.dynThreshold=1
 debug.mdpcomp.logs=0
 debug.sf.swaprect=1
 debug.sf.hwc.canUseABC=1
+debug.cpurend.vsync=false
 persist.gralloc.cp.level3=1
 dev.pm.dyn_samplingrate=1
 ro.qualcomm.cabl=2
