@@ -18,11 +18,7 @@ package com.lyf.f220b.keyhandler;
 
 import android.content.Context;
 import android.content.Intent;
-import android.hardware.camera2.CameraAccessException;
-import android.hardware.camera2.CameraCharacteristics;
-import android.hardware.camera2.CameraManager;
 import android.hardware.input.InputManager;
-import android.media.AudioManager;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.PowerManager;
@@ -40,42 +36,24 @@ import android.view.KeyEvent;
 import com.android.internal.os.DeviceKeyHandler;
 import com.android.internal.statusbar.IStatusBarService;
 
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.util.HashMap;
 
 public class KeyHandler implements DeviceKeyHandler {
     private static final String TAG = "F220BKeyHandler";
 
-    // Hardware Linux scancodes from msm8905-qrd-skub.dtsi (matrix_keypad)
     private static final int SCANCODE_SOFT_LEFT = 139;
     private static final int SCANCODE_BACK      = 158;
     private static final int SCANCODE_OK        = 352;
     private static final int SCANCODE_CALL      = 231;
-    private static final int SCANCODE_STAR      = 522;
-    private static final int SCANCODE_POUND     = 523;
-    private static final int SCANCODE_0         = 11;
 
-    private static final long LONG_PRESS_MS     = 450L;
-    private static final long DOUBLE_TAP_MS     = 250L;
-    private static final long VOL_REPEAT_MS     = 180L;
-    private static final long HAPTIC_MS         = 25L;
-
-    private static final String TORCH_ENABLE_NODE = "/sys/class/flashlight/torch/enable";
-    private static final String[] TORCH_NODES = {
-        "/sys/class/leds/torch-light0/brightness",
-        "/sys/class/leds/flashlight/brightness",
-    };
+    private static final long LONG_PRESS_MS = 450L;
+    private static final long DOUBLE_TAP_MS = 250L;
+    private static final long HAPTIC_MS     = 25L;
 
     private final Context mContext;
     private final PowerManager mPowerManager;
-    private final AudioManager mAudioManager;
     private final Vibrator mVibrator;
     private final Handler mHandler;
-    private CameraManager mCameraManager;
-    private String mTorchCameraId;
-    private boolean mTorchEnabled = false;
 
     private final HashMap<Integer, Long> mLastDownTime = new HashMap<>();
     private final HashMap<Integer, Boolean> mLongPressFired = new HashMap<>();
@@ -94,35 +72,11 @@ public class KeyHandler implements DeviceKeyHandler {
     public KeyHandler(Context context) {
         mContext = context;
         mPowerManager = (PowerManager) context.getSystemService(Context.POWER_SERVICE);
-        mAudioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
         mVibrator = (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE);
 
         HandlerThread thread = new HandlerThread("F220BKeyHandlerThread");
         thread.start();
         mHandler = new Handler(thread.getLooper());
-
-        initTorch();
-        Log.i(TAG, "Initialized F220B T9 KeyHandler");
-    }
-
-    private void initTorch() {
-        try {
-            mCameraManager = (CameraManager) mContext.getSystemService(Context.CAMERA_SERVICE);
-            if (mCameraManager != null) {
-                for (String id : mCameraManager.getCameraIdList()) {
-                    CameraCharacteristics c = mCameraManager.getCameraCharacteristics(id);
-                    Boolean hasFlash = c.get(CameraCharacteristics.FLASH_INFO_AVAILABLE);
-                    Integer facing = c.get(CameraCharacteristics.LENS_FACING);
-                    if (Boolean.TRUE.equals(hasFlash) && facing != null
-                            && facing == CameraCharacteristics.LENS_FACING_BACK) {
-                        mTorchCameraId = id;
-                        break;
-                    }
-                }
-            }
-        } catch (Exception e) {
-            Log.w(TAG, "CameraManager torch probe failed, will use sysfs", e);
-        }
     }
 
     private static boolean isHandledScancode(int scancode) {
@@ -131,9 +85,6 @@ public class KeyHandler implements DeviceKeyHandler {
             case SCANCODE_BACK:
             case SCANCODE_OK:
             case SCANCODE_CALL:
-            case SCANCODE_STAR:
-            case SCANCODE_POUND:
-            case SCANCODE_0:
                 return true;
             default:
                 return false;
@@ -143,14 +94,12 @@ public class KeyHandler implements DeviceKeyHandler {
     @Override
     public boolean handleKeyEvent(KeyEvent event) {
         final int scanCode = event.getScanCode();
-        // Never intercept synthetic/injected keys (scanCode == 0 or virtual keyboard)
         if (scanCode == 0 || event.getDeviceId() == KeyCharacterMap.VIRTUAL_KEYBOARD) {
             return false;
         }
         if (!isHandledScancode(scanCode)) {
             return false;
         }
-        // When screen is asleep, ignore matrix shortcut keys (POWER handles wake/sleep natively)
         if (mPowerManager != null && !mPowerManager.isInteractive()) {
             return false;
         }
@@ -160,14 +109,11 @@ public class KeyHandler implements DeviceKeyHandler {
         final boolean locked = isKeyguardLocked();
         final boolean secure = isKeyguardSecure();
 
-        // On a secure (PIN/pattern/password) lockscreen, let digits/OK/Back reach the bouncer
-        // while keeping long-press * to unlock and long-press 0 for torch.
-        if (locked && secure && scanCode != SCANCODE_STAR && scanCode != SCANCODE_0) {
+        if (locked && secure) {
             return false;
         }
 
         if (action == KeyEvent.ACTION_DOWN) {
-            // Swallow kernel auto-repeat; long-press/volume repeat is handled by mHandler
             if (event.getRepeatCount() > 0) {
                 return true;
             }
@@ -178,7 +124,6 @@ public class KeyHandler implements DeviceKeyHandler {
             mLastDownTime.put(scanCode, downTime);
             mLongPressFired.put(scanCode, false);
 
-            // Handle Left Soft Key double-tap -> Quick Settings panel (when unlocked)
             if (!locked && scanCode == SCANCODE_SOFT_LEFT) {
                 if (mSoftLeftWaitingSecondTap) {
                     mHandler.removeCallbacks(mSoftLeftSingleTapRunnable);
@@ -205,11 +150,9 @@ public class KeyHandler implements DeviceKeyHandler {
             }
 
             if (locked) {
-                if (scanCode == SCANCODE_OK && !secure) {
-                    // Quick 1-key unlock on non-secure swipe lockscreen
+                if (scanCode == SCANCODE_OK) {
                     vibrate();
                     dismissKeyguard();
-                    return true;
                 }
                 return true;
             }
@@ -242,15 +185,6 @@ public class KeyHandler implements DeviceKeyHandler {
             case SCANCODE_CALL:
                 injectKey(KeyEvent.KEYCODE_CALL);
                 break;
-            case SCANCODE_STAR:
-                injectKey(KeyEvent.KEYCODE_STAR);
-                break;
-            case SCANCODE_POUND:
-                injectKey(KeyEvent.KEYCODE_POUND);
-                break;
-            case SCANCODE_0:
-                injectKey(KeyEvent.KEYCODE_0);
-                break;
         }
     }
 
@@ -262,14 +196,9 @@ public class KeyHandler implements DeviceKeyHandler {
                 mLongPressFired.put(scanCode, true);
                 if (locked) {
                     switch (scanCode) {
-                        case SCANCODE_STAR:
                         case SCANCODE_OK:
                             vibrate();
                             dismissKeyguard();
-                            break;
-                        case SCANCODE_0:
-                            vibrate();
-                            toggleTorch();
                             break;
                         case SCANCODE_CALL:
                             vibrate();
@@ -295,18 +224,6 @@ public class KeyHandler implements DeviceKeyHandler {
                     case SCANCODE_CALL:
                         vibrate();
                         launchCamera();
-                        break;
-                    case SCANCODE_STAR:
-                        adjustVolume(AudioManager.ADJUST_LOWER);
-                        mHandler.postDelayed(this, VOL_REPEAT_MS);
-                        break;
-                    case SCANCODE_POUND:
-                        adjustVolume(AudioManager.ADJUST_RAISE);
-                        mHandler.postDelayed(this, VOL_REPEAT_MS);
-                        break;
-                    case SCANCODE_0:
-                        vibrate();
-                        toggleTorch();
                         break;
                 }
             }
@@ -359,14 +276,6 @@ public class KeyHandler implements DeviceKeyHandler {
         }
     }
 
-    private void adjustVolume(int direction) {
-        if (mAudioManager != null) {
-            mAudioManager.adjustSuggestedStreamVolume(
-                    direction, AudioManager.USE_DEFAULT_STREAM_TYPE,
-                    AudioManager.FLAG_SHOW_UI);
-        }
-    }
-
     private void launchCamera() {
         try {
             Intent intent = new Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA);
@@ -375,41 +284,6 @@ public class KeyHandler implements DeviceKeyHandler {
         } catch (Exception e) {
             Log.w(TAG, "Failed to launch camera", e);
         }
-    }
-
-    private void toggleTorch() {
-        mTorchEnabled = !mTorchEnabled;
-        // Prefer F220B CONFIG_LEDS_TORCH sysfs node (system:camera 0660, instant & zero daemon cost)
-        File enableFile = new File(TORCH_ENABLE_NODE);
-        if (enableFile.exists() && enableFile.canWrite()) {
-            try (FileWriter fw = new FileWriter(enableFile)) {
-                fw.write(mTorchEnabled ? "1" : "0");
-                return;
-            } catch (IOException e) {
-                Log.w(TAG, "Failed writing " + TORCH_ENABLE_NODE, e);
-            }
-        }
-        if (mCameraManager != null && mTorchCameraId != null) {
-            try {
-                mCameraManager.setTorchMode(mTorchCameraId, mTorchEnabled);
-                return;
-            } catch (CameraAccessException e) {
-                Log.w(TAG, "setTorchMode failed, falling back to sysfs", e);
-            }
-        }
-        String value = mTorchEnabled ? "255" : "0";
-        for (String path : TORCH_NODES) {
-            File f = new File(path);
-            if (f.exists() && f.canWrite()) {
-                try (FileWriter fw = new FileWriter(f)) {
-                    fw.write(value);
-                    return;
-                } catch (IOException e) {
-                    Log.w(TAG, "Failed writing torch node " + path, e);
-                }
-            }
-        }
-        Log.w(TAG, "No working torch control found");
     }
 
     private boolean isKeyguardLocked() {
