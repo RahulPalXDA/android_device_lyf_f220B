@@ -15,6 +15,7 @@
 
     <!-- No ambient light sensor auto-brightness by default during bringup -->
     <bool name="config_automatic_brightness_available">false</bool>
+    <bool name="config_supportAutoRotation">false</bool>
 
     <!-- Default screen brightness range (1-wire GPIO13 + MPP2 PWM backlight) -->
     <integer name="config_screenBrightnessSettingMinimum">10</integer>
