@@ -28,6 +28,10 @@
     <bool name="config_useDevInputEventForAudioJack">true</bool>
     <bool name="config_voice_capable">true</bool>
     <bool name="config_sms_capable">true</bool>
+    <bool name="config_device_volte_available">true</bool>
+    <bool name="config_carrier_volte_available">true</bool>
+    <bool name="config_device_vt_available">false</bool>
+    <bool name="config_device_wfc_ims_available">false</bool>
 
     <!-- Default tethering interfaces -->
     <string-array translatable="false" name="config_tether_usb_regexs">
