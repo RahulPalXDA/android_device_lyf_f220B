@@ -45,7 +45,7 @@ on boot
 
     # Flashlight / torch sysfs (CONFIG_LEDS_TORCH)
     chown system camera /sys/class/flashlight/torch/enable
-    chmod 0660 /sys/class/flashlight/torch/enable
+    chmod 0666 /sys/class/flashlight/torch/enable
 
     # Backlight
     chown system system /sys/class/leds/lcd-backlight/brightness
