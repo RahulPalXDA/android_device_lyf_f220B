@@ -17,7 +17,6 @@
 package com.lyf.f220b.keyhandler;
 
 import android.content.Context;
-import android.content.Intent;
 import android.hardware.input.InputManager;
 import android.os.Handler;
 import android.os.HandlerThread;
@@ -26,7 +25,6 @@ import android.os.RemoteException;
 import android.os.ServiceManager;
 import android.os.SystemClock;
 import android.os.Vibrator;
-import android.provider.MediaStore;
 import android.util.Log;
 import android.view.IWindowManager;
 import android.view.InputDevice;
@@ -44,7 +42,6 @@ public class KeyHandler implements DeviceKeyHandler {
     private static final int SCANCODE_SOFT_LEFT = 139;
     private static final int SCANCODE_BACK      = 158;
     private static final int SCANCODE_OK        = 352;
-    private static final int SCANCODE_CALL      = 231;
 
     private static final long LONG_PRESS_MS = 450L;
     private static final long DOUBLE_TAP_MS = 250L;
@@ -84,7 +81,6 @@ public class KeyHandler implements DeviceKeyHandler {
             case SCANCODE_SOFT_LEFT:
             case SCANCODE_BACK:
             case SCANCODE_OK:
-            case SCANCODE_CALL:
                 return true;
             default:
                 return false;
@@ -182,9 +178,6 @@ public class KeyHandler implements DeviceKeyHandler {
             case SCANCODE_OK:
                 injectKey(KeyEvent.KEYCODE_DPAD_CENTER);
                 break;
-            case SCANCODE_CALL:
-                injectKey(KeyEvent.KEYCODE_CALL);
-                break;
         }
     }
 
@@ -195,16 +188,9 @@ public class KeyHandler implements DeviceKeyHandler {
             public void run() {
                 mLongPressFired.put(scanCode, true);
                 if (locked) {
-                    switch (scanCode) {
-                        case SCANCODE_OK:
-                            vibrate();
-                            dismissKeyguard();
-                            break;
-                        case SCANCODE_CALL:
-                            vibrate();
-                            dismissKeyguard();
-                            launchCamera();
-                            break;
+                    if (scanCode == SCANCODE_OK) {
+                        vibrate();
+                        dismissKeyguard();
                     }
                     return;
                 }
@@ -220,10 +206,6 @@ public class KeyHandler implements DeviceKeyHandler {
                     case SCANCODE_OK:
                         vibrate();
                         injectKey(KeyEvent.KEYCODE_MENU);
-                        break;
-                    case SCANCODE_CALL:
-                        vibrate();
-                        launchCamera();
                         break;
                 }
             }
@@ -273,16 +255,6 @@ public class KeyHandler implements DeviceKeyHandler {
             } catch (RemoteException e) {
                 Log.w(TAG, "expandSettingsPanel failed", e);
             }
-        }
-    }
-
-    private void launchCamera() {
-        try {
-            Intent intent = new Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA);
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-            mContext.startActivity(intent);
-        } catch (Exception e) {
-            Log.w(TAG, "Failed to launch camera", e);
         }
     }
 
