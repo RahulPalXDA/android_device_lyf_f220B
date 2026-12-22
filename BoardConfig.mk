@@ -50,7 +50,7 @@ TARGET_KERNEL_ARCH := arm
 TARGET_KERNEL_SOURCE := kernel/lyf/f220b
 TARGET_KERNEL_CONFIG := f220b-perf_defconfig
 TARGET_KERNEL_CROSS_COMPILE_PREFIX := arm-eabi-
-BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=qcom msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 earlyprintk androidboot.selinux=permissive
+BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=qcom msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 androidboot.selinux=permissive
 
 # Partition sizes
 BOARD_BOOTIMAGE_PARTITION_SIZE := 33554432
@@ -129,6 +129,8 @@ BOARD_HAVE_QCOM_FM := true
 TARGET_QCOM_NO_FM_FIRMWARE := true
 
 # Memory & Power
+# Pre-optimize system APKs
+WITH_DEXPREOPT := true
 TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
 BOARD_USES_QC_TIME_SERVICES := true
 TARGET_POWERHAL_VARIANT := qcom

@@ -6,10 +6,6 @@ on early-init
     mkdir /firmware 0771 system system
     mkdir /system 0777 root root
     symlink /data/tombstones /tombstones
-    write /sys/kernel/mm/ksm/pages_to_scan 100
-    write /sys/kernel/mm/ksm/sleep_millisecs 500
-    write /sys/kernel/mm/ksm/deferred_timer 1
-    write /sys/kernel/mm/ksm/run 1
 
 on fs
     wait /dev/block/bootdevice
@@ -52,6 +48,13 @@ on property:persist.usb.chgdisabled=1
 on property:persist.usb.chgdisabled=0
     write /sys/class/power_supply/battery/charging_enabled 1
 
+# Defer KSM until boot completes
+on property:sys.boot_completed=1
+    write /sys/kernel/mm/ksm/pages_to_scan 100
+    write /sys/kernel/mm/ksm/sleep_millisecs 500
+    write /sys/kernel/mm/ksm/deferred_timer 1
+    write /sys/kernel/mm/ksm/run 1
+
 service qcamerasvr /system/bin/mm-qcamera-daemon
     class late_start
     user camera
@@ -61,6 +64,7 @@ service qseecomd /system/bin/qseecomd
     class core
     user root
     group root
+    disabled
 
 service perfd /system/vendor/bin/perfd
     class main

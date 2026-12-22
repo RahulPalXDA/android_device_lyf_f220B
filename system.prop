@@ -93,6 +93,7 @@ dalvik.vm.dex2oat-Xmx=256m
 dalvik.vm.image-dex2oat-Xms=32m
 dalvik.vm.image-dex2oat-Xmx=64m
 dalvik.vm.dex2oat-threads=2
+dalvik.vm.boot-dex2oat-threads=4
 
 # HWUI
 ro.hwui.texture_cache_size=12
